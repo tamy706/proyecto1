@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto 1</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #46681d, #42cc4b92);
+            font-family: Arial, sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #222;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #feca57;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.5);
+        }
+
+        form {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            margin: 30px auto;
+            box-shadow: 0px 6px 12px rgba(0,0,0,0.6);
+        }
+
+        h2 {
+            color: #69b9a4;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #feca57;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border: 2px solid #1dd1a1;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background: linear-gradient(to right, #1dd1a1, #10ac84);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(to right, #10ac84, #1dd1a1);
+            transform: scale(1.05);
+        }
+    </style>
+    <script>
+        window.onload = function() {
+            const mayorEdad = confirm("Este formulario solo lo puedes utilizar siendo mayor de edad (18+). ¿Eres mayor de edad?");
+            if (!mayorEdad) {
+                alert("No puedes acceder al formulario si no eres mayor de edad.");
+                document.body.innerHTML = "<h1 style='text-align:center; margin-top:50px; color:red;'>Acceso denegado</h1>";
+            }
+        };
+
+        function validarEdad(event) {
+            const edad = document.getElementById("edad").value;
+            if (edad < 18) {
+                alert("Debes ser mayor de edad (18 años o más) para registrarte.");
+                event.preventDefault(); 
+            }
+        }
+    </script>
+</head>
+<body>
+    <header>Registro de Afiliación</header>
+    
+    <form action="http://localhost/1PARCIAL/guardar.php" method="POST" onsubmit="validarEdad(event)">
+        <center><h2>Afiliación Carlos Salinas</h2></center>
+
+        <label>Nombre Completo:</label>
+        <input type="text" name="nombre_completo">
+
+        <label>Edad:</label>
+        <input type="number" id="edad" name="edad" min="18" required>
+
+        <label>Curp:</label>
+        <input type="text" name="curp">
+
+        <label>Estado:</label>
+        <input type="text" name="estado">
+
+        <label>Ciudad:</label>
+        <input type="text" name="ciudad">
+
+        <label>Domicilio:</label>
+        <input type="text" name="domicilio">
+
+        <label>Teléfono:</label>
+        <input type="tel" name="telefono">
+
+        <label>Correo electrónico:</label>
+        <input type="email" name="correo_electronico">
+
+        <button type="submit">Afiliarte</button>
+    </form>
+</body>
+</html>
